@@ -1,127 +1,46 @@
-syntax on
-set number "relativenumber  "номерира редовете 
-set cul "подчертава реда на, който се намира курсора
 
-set foldmethod=indent
-set foldlevel=1
-set foldclose=all
+	colorscheme murphy
 
-"============================================================================
-" Плъгини използвани за сваляне и инсталиране на плъгини
-"============================================================================
-" Plugins will be downloaded under the specified directory.
-call plug#begin(has('nvim') ? stdpath('data') . '/plugged' : '~/.vim/plugged')
-
-" Declare the list of plugins.
-Plug 'tpope/vim-sensible'
-Plug 'junegunn/seoul256.vim'
-
-" List ends here. Plugins become visible to Vim after this call.
-call plug#end()
-"============================================================================
+	set cursorlineopt=number
+	set number relativenumber
+	set cursorline
+	set syntax=on
 
 
-"============================================================================
-" Тук се поместват плъгините от интернет и с команда :PlugInstall се
-" инсталират
-" Може такива който не се използват да се коментират и с команда :PlugClean
-" да се деинсталират
-"============================================================================
+	set nocompatible              " be iMproved, required
+"	filetype off                  " required
 
-" Specify a directory for plugins
-" - For Neovim: stdpath('data') . '/plugged'
-" - Avoid using standard Vim directory names like 'plugin'
-call plug#begin('~/.vim/plugged')
+	" set the runtime path to include Vundle and initialize
+	set rtp+=~/.vim/bundle/Vundle.vim
+	call vundle#begin()
+	" alternatively, pass a path where Vundle should install plugins
+	"call vundle#begin('~/some/path/here')
 
-" Make sure you use single quotes
+	" let Vundle manage Vundle, required
+	Plugin 'VundleVim/Vundle.vim'
 
-" Shorthand notation; fetches https://github.com/junegunn/vim-easy-align
-" Plug 'junegunn/vim-easy-align'
+	"Tree for NERDTree command
+	Plugin 'scrooloose/nerdtree'	
 
-" Any valid git URL is allowed
-" Plug 'https://github.com/junegunn/vim-github-dashboard.git'
+	"AirLine bottm fancy tab
+	Plugin 'vim-airline/vim-airline'
 
-" Multiple Plug commands can be written in a single line using | separators
-" Plug 'SirVer/ultisnips' | Plug 'honza/vim-snippets'
+	"AirLine Theme
+	Plugin 'vim-airline/vim-airline-themes'
 
-" On-demand loading
-Plug 'scrooloose/nerdtree', { 'on':  'NERDTreeToggle' }
-Plug 'tpope/vim-fireplace', { 'for': 'clojure' }
+	"Git status information
+	Plugin 'airblade/vim-gitgutter'
 
-" Using a non-default branch
-" Plug 'rdnetto/YCM-Generator', { 'branch': 'stable' }
+	"Here is autocomplete plug see the instructio on https://vimawesome.com/plugin/youcompleteme#linux-64-bit
+	Plugin 'valloric/youcompleteme'
 
-" Using a tagged release; wildcard allowed (requires git 1.9.2 or above)
-" Plug 'fatih/vim-go', { 'tag': '*' }
+	" All of your Plugins must be added before the following line
 
-" Plugin options
-" Plug 'nsf/gocode', { 'tag': 'v.20150303', 'rtp': 'vim' }
+	call vundle#end()            " required
+	
+	let g:airline#extensions#tabline#enabled = 1
+	let g:airline_powerline_fonts =1 
+	let g:airline_theme='luna'
 
-" Plugin outside ~/.vim/plugged with post-update hook
-" Plug 'junegunn/fzf', { 'dir': '~/.fzf', 'do': './install --all' }
+	"this is end of file.	
 
-" Unmanaged plugin (manually installed and updated)
-" Plug '~/my-prototype-plugin'
-
-"----------------------------------
-"Plug 'valloric/youcompleteme'
-
-
-" Initialize plugin system
-call plug#end()
-
-"==========================================================================
-"VUNDLE PLUGIN  INSTALL
-"==========================================================================
-
-set nocompatible              " be iMproved, required
-filetype off                  " required
-
-" set the runtime path to include Vundle and initialize
-set rtp+=~/.vim/bundle/Vundle.vim
-call vundle#begin()
-" alternatively, pass a path where Vundle should install plugins
-"call vundle#begin('~/some/path/here')
-
-" let Vundle manage Vundle, required
-Plugin 'VundleVim/Vundle.vim'
-
-" The following are examples of different formats supported.
-" Keep Plugin commands between vundle#begin/end.
-" plugin on GitHub repo
-Plugin 'tpope/vim-fugitive'
-" plugin from http://vim-scripts.org/vim/scripts.html
-" Plugin 'L9'
-" Git plugin not hosted on GitHub
-Plugin 'git://git.wincent.com/command-t.git'
-" git repos on your local machine (i.e. when working on your own plugin)
-"Plugin 'file:///home/gmarik/path/to/plugin'
-" The sparkup vim script is in a subdirectory of this repo called vim.
-" Pass the path to set the runtimepath properly.
-Plugin 'rstacruz/sparkup', {'rtp': 'vim/'}
-" Install L9 and avoid a Naming conflict if you've already installed a
-" different version somewhere else.
-" Plugin 'ascenator/L9', {'name': 'newL9'}
-
-"~~~~~~~~~~~~~~~~~~~~~
-Plugin 'valloric/youcompleteme'
-Plugin 'valloric/ycmd'
-"~~~~~~~~~~~~~~~~~~~~~
-
-" All of your Plugins must be added before the following line
-call vundle#end()            " required
-filetype plugin indent on    " required
-" To ignore plugin indent changes, instead use:
-"filetype plugin on
-"
-" Brief help
-" :PluginList       - lists configured plugins
-" :PluginInstall    - installs plugins; append `!` to update or just :PluginUpdate
-" :PluginSearch foo - searches for foo; append `!` to refresh local cache
-" :PluginClean      - confirms removal of unused plugins; append `!` to auto-approve removal
-"
-" see :h vundle for more details or wiki for FAQ
-" Put your non-Plugin stuff after this line
-" ============================================================================
-" END VUNDLE PLUGIN INSTALL
-" ============================================================================
