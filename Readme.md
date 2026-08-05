@@ -19,8 +19,7 @@ Here is my Linux tutorials and memos. In next few row i will describe the conten
 |file|description|
 |----|------------|
 |commandDescription.txt|Basic description of the Linux terminal commands|
-|dirList.txt|List of directories where linux look for commands|
+|dirList.txt|List of directories where Linux look for commands|
 |gccTutorial|Short tutorial for C file compilation|
 |help_<command>  |Output of help files from different commands|
 |wakeonlan.txt|Description of wakeonlan command|
-
