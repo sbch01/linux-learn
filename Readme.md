@@ -7,7 +7,7 @@ Here is my Linux tutorials and memos. In next few row i will describe the conten
 
 |folder|description|
 |------|---------------------|
-|(./.icons/)|Custom icon for Linux|
+|[.icons](./.icons/)|Custom icon for Linux|
 |(./.thems/)|Custom themes for Linux|
 |(./compile/)|Example how to write Makefile for C|
 |(./out/)|Used for test outputs in bash|
